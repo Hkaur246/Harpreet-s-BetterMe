@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My 59kg Journey</title>
+    <style>
+        :root { --primary: #6c5ce7; --bg: #f9f9fb; --card: #ffffff; --text: #2d3436; }
+        body { font-family: -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 400px; margin: auto; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .card { background: var(--card); padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        h2 { margin-top: 0; font-size: 1.2rem; color: var(--primary); }
+        .progress-container { background: #eee; border-radius: 10px; height: 10px; margin: 10px 0; }
+        #progress-bar { background: var(--primary); height: 100%; width: 0%; border-radius: 10px; transition: 0.5s; }
+        input[type="number"] { width: 80%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+        button { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+        .checklist-item { display: flex; align-items: center; margin: 10px 0; font-size: 0.9rem; }
+        .checklist-item input { margin-right: 10px; transform: scale(1.2); }
+        .meal-tip { font-style: italic; font-size: 0.85rem; color: #636e72; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>BetterMe: Personal</h1>
+        <p>Goal: 59 kg | Height: 5'1"</p>
+    </div>
+
+    <div class="card">
+        <h2>Weight Tracker</h2>
+        <div class="progress-container"><div id="progress-bar"></div></div>
+        <p id="weight-stats">Loading stats...</p>
+        <input type="number" id="weight-input" step="0.1" placeholder="Enter weight (kg)">
+        <button onclick="updateWeight()">Log</button>
+    </div>
+
+    <div class="card">
+        <h2>Daily Checklist (5-Day Split)</h2>
+        <div class="checklist-item"><input type="checkbox" class="task"> 20m Wall Pilates / Cardio</div>
+        <div class="checklist-item"><input type="checkbox" class="task"> 1.4k Calorie Limit (Egg-Free)</div>
+        <div class="checklist-item"><input type="checkbox" class="task"> 90g Protein (Vegetarian)</div>
+        <div class="checklist-item"><input type="checkbox" class="task"> 2.5L Water</div>
+    </div>
+
+    <div class="card">
+        <h2>Egg-Free Protein Ideas</h2>
+        <div id="meal-box">
+            <p class="meal-tip">Tap below for a vegetarian protein idea!</p>
+        </div>
+        <button onclick="getMeal()">Get Meal Idea</button>
+    </div>
+</div>
+
+<script>
+    const startWeight = 69;
+    const targetWeight = 59;
+
+    function updateWeight() {
+        const current = document.getElementById('weight-input').value;
+        if (!current) return;
+        
+        localStorage.setItem('currentWeight', current);
+        renderStats();
+    }
+
+    function renderStats() {
+        const current = localStorage.getItem('currentWeight') || startWeight;
+        const progress = ((startWeight - current) / (startWeight - targetWeight)) * 100;
+        document.getElementById('progress-bar').style.width = Math.max(0, Math.min(100, progress)) + '%';
+        document.getElementById('weight-stats').innerText = `Current: ${current}kg | Left: ${(current - targetWeight).toFixed(1)}kg`;
+    }
+
+    const meals = [
+        "Paneer Tikka with sautéed broccoli",
+        "Besan Chilla (Chickpea pancakes) with veggies",
+        "Greek Yogurt with chia seeds and almonds",
+        "Moong Dal chilla with paneer stuffing",
+        "Tofu stir-fry with spinach and peanuts",
+        "Roasted Chana (Chickpeas) as a snack",
+        "Quinoa and Black Bean salad"
+    ];
+
+    function getMeal() {
+        const randomMeal = meals[Math.floor(Math.random() * meals.length)];
+        document.getElementById('meal-box').innerHTML = `<p><strong>Try:</strong> ${randomMeal}</p>`;
+    }
+
+    // Initial load
+    renderStats();
+</script>
+
+</body>
+</html>
